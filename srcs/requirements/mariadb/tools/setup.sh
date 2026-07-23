@@ -18,4 +18,4 @@ EOF
 sleep 2
 service mariadb stop
 
-exec mariadbd
+exec mariadbd --user=mysql
