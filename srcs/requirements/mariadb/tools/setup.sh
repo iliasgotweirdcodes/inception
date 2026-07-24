@@ -1,4 +1,4 @@
- 
+
 #!/bin/bash
 set -e
 
@@ -15,7 +15,7 @@ ALTER USER 'root'@'localhost' IDENTIFIED BY '$DB_PASS_ROOT';
 FLUSH PRIVILEGES;
 EOF
 
-sleep 2
 service mariadb stop
 
+echo "MariaDB is ready!"
 exec mariadbd --user=mysql
