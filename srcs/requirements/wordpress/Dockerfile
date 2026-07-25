@@ -3,10 +3,7 @@ FROM debian:bookworm
 
 # 1. Install PHP-FPM, MySQL extension, MariaDB client, and curl
 RUN apt-get update && apt-get install -y \
-    php-fpm \
-    php-mysqli \
-    mariadb-client \
-    curl \
+    php-fpm php-mysqli mariadb-client curl
 
 # 2. Configure PHP-FPM to listen on 0.0.0.0:9000 instead of local socket
 RUN sed -i 's|^listen\s*=\s*.*|listen = 0.0.0.0:9000|' /etc/php/*/fpm/pool.d/www.conf

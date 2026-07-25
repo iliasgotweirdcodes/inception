@@ -3,8 +3,7 @@ FROM debian:bookworm
 
 # 1. Install MariaDB server and client
 RUN apt-get update && apt-get install -y \
-    mariadb-server \
-    mariadb-client \
+    mariadb-server mariadb-client
 
 # 2. Ensure MySQL runtime socket directory exists with proper permissions
 RUN mkdir -p /var/run/mysqld && chown -R mysql:mysql /var/run/mysqld
