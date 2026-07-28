@@ -2,12 +2,6 @@
 #!/bin/bash
 set -e
 
-echo "Waiting for MariaDB..."
-while ! mariadb-admin ping -hmariadb -u"${MYSQL_USER}" -p"${MYSQL_PASSWORD}" --silent; do
-    sleep 2
-done
-echo "MariaDB is ready!"
-
 if [ ! -f wp-config.php ]; then
 
     wp core download --allow-root
