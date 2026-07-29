@@ -1,4 +1,3 @@
-
 FROM debian:bookworm
 
 # Install PHP-FPM, MySQL extension, MariaDB client, and curl

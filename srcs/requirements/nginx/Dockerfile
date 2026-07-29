@@ -1,4 +1,3 @@
-
 FROM debian:bookworm
 
 # Install NGINX and OpenSSL (for generating self-signed SSL certificates)

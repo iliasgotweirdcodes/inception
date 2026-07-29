@@ -1,4 +1,3 @@
-
 FROM debian:bookworm
 
 # Install MariaDB server and client
