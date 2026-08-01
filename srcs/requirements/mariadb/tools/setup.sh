@@ -1,20 +1,21 @@
 #!/bin/bash
-set -e
 
-service mariadb start
+# If the database directory hasn't been initialized yet
+if [ ! -d "/var/lib/mysql/mysql" ]; then
+    echo "Initializing MariaDB data directory..."
+    mariadb-install-db --user=mysql --datadir=/var/lib/mysql
+fi
 
-DB_PASSWORD=$(cat /run/secrets/db_password)
-DB_PASS_ROOT=$(cat /run/secrets/db_root_password)
-
-mariadb -v -u root << EOF
-CREATE DATABASE IF NOT EXISTS $MYSQL_DATABASE;
-CREATE USER IF NOT EXISTS '$MYSQL_USER'@'%' IDENTIFIED BY '$DB_PASSWORD';
-GRANT ALL PRIVILEGES ON $MYSQL_DATABASE.* TO '$MYSQL_USER'@'%';
-ALTER USER 'root'@'localhost' IDENTIFIED BY '$DB_PASS_ROOT';
+# Run temporary daemon in the background to set up accounts
+mysqld --user=mysql --bootstrap << EOF
+USE mysql;
+FLUSH PRIVILEGES;
+ALTER USER 'root'@'localhost' IDENTIFIED BY '${MYSQL_ROOT_PASSWORD}';
+CREATE DATABASE IF NOT EXISTS \`${MYSQL_DATABASE}\`;
+CREATE USER IF NOT EXISTS '${MYSQL_USER}'@'%' IDENTIFIED BY '${MYSQL_PASSWORD}';
+GRANT ALL PRIVILEGES ON \`${MYSQL_DATABASE}\`.* TO '${MYSQL_USER}'@'%';
 FLUSH PRIVILEGES;
 EOF
 
-service mariadb stop
-
-echo "MariaDB is ready!"
-exec mariadbd --user=mysql
+echo "Starting MariaDB main process..."
+exec mysqld --user=mysql --console
