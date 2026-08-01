@@ -18,4 +18,4 @@ FLUSH PRIVILEGES;
 EOF
 
 echo "Starting MariaDB main process..."
-exec mysqld --user=mysql --console
+exec mysqld --user=mysql
