@@ -1,14 +1,12 @@
 #!/bin/bash
 set -e
 
-# Wait for MariaDB service to accept connections
 echo "Waiting for MariaDB connection..."
 until mariadb-admin ping -h mariadb -u"${MYSQL_USER}" -p"${MYSQL_PASSWORD}" --silent; do
     sleep 2
 done
 echo "MariaDB connected successfully!"
 
-# Check if WordPress is already configured in persistent volume
 if [ ! -f wp-config.php ]; then
 
     echo "Downloading WordPress..."
@@ -41,6 +39,4 @@ if [ ! -f wp-config.php ]; then
 fi
 
 echo "WordPress is ready!"
-
-# Start PHP-FPM in foreground (PID 1)
 exec php-fpm8.2 -F

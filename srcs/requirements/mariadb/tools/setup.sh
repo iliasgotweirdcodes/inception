@@ -1,12 +1,10 @@
 #!/bin/bash
 
-# If the database directory hasn't been initialized yet
 if [ ! -d "/var/lib/mysql/mysql" ]; then
     echo "Initializing MariaDB data directory..."
     mariadb-install-db --user=mysql --datadir=/var/lib/mysql
 fi
 
-# Run temporary daemon in the background to set up accounts
 mysqld --user=mysql --bootstrap << EOF
 USE mysql;
 FLUSH PRIVILEGES;
