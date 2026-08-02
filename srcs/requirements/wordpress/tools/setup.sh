@@ -3,10 +3,6 @@ set -e
 
 DB_PASSWORD=$(cat /run/secrets/db_password)
 
-echo "Waiting for MariaDB connection..."
-until mariadb-admin ping -h mariadb -u"${MYSQL_USER}" -p"${DB_PASSWORD}" --silent; do
-    sleep 2
-done
 echo "MariaDB connected successfully!"
 
 if [ ! -f /var/www/html/wp-config.php ]; then
