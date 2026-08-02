@@ -70,13 +70,13 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/${LOGIN}/data/wordpress
+      device: /home/ilel-hla/data/wordpress
   mariadb-v:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/${LOGIN}/data/mariadb
+      device: /home/ilel-hla/data/mariadb
 
 secrets:
   db_password:
