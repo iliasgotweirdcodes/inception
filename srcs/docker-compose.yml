@@ -32,6 +32,7 @@ services:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
       DOMAIN_NAME: ${DOMAIN_NAME}
+      WP_TITLE: ${WP_TITLE}
       WP_ADMIN_USER: ${WP_ADMIN_USER}
       WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL}
       WP_USER: ${WP_USER}
@@ -70,13 +71,13 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/ilel-hla/data/wordpress
+      device: /home/${LOGIN}/data/wordpress
   mariadb-v:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/ilel-hla/data/mariadb
+      device: /home/${LOGIN}/data/mariadb
 
 secrets:
   db_password:
