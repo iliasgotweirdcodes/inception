@@ -81,4 +81,4 @@ See `USER_DOC.md` and `DEV_DOC.md` for detailed day-to-day usage and development
 
 ### AI usage disclosure
 
-i used AI to go throughout this project as a learning and debugging aid, in an iterative, explain-then-build fashion rather than to generate a finished solution 
+AI was used as an interactive learning and debugging tool to understand core concepts and troubleshoot issues, rather than to generate completed code or project templates.
