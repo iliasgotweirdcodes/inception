@@ -53,11 +53,11 @@ A bind mount maps an arbitrary host path directly into a container, with no Dock
 3. Create `srcs/.env` with the required non-sensitive variables (`DOMAIN_NAME`, `MYSQL_DATABASE`, `MYSQL_USER`, `WP_TITLE`, `WP_ADMIN_USER`, `WP_ADMIN_EMAIL`, `WP_USER`, `WP_USER_EMAIL`, `LOGIN`). See `DEV_DOC.md` for full details.
 4. Create the host data directories:
    ```
-   mkdir -p /home/<LOGIN>/data/mariadb /home/<LOGIN>/data/wordpress
+   mkdir -p /home/ilel-hla/data/mariadb /home/ilel-hla/data/wordpress
    ```
 5. Add your domain to `/etc/hosts`:
    ```
-   127.0.0.1 <LOGIN>.42.fr
+   127.0.0.1 ilel-hla.42.fr
    ```
 
 ### Running
@@ -65,7 +65,7 @@ From the project root:
 ```
 make
 ```
-This builds all three images and starts the stack. Visit `https://<LOGIN>.42.fr` in a browser (accept the self-signed certificate warning) or test with `curl -k https://<LOGIN>.42.fr`.
+This builds all three images and starts the stack. Visit `https://ilel-hla.42.fr` in a browser (accept the self-signed certificate warning) or test with `curl -k https://ilel-hla.42.fr`.
 
 See `USER_DOC.md` and `DEV_DOC.md` for detailed day-to-day usage and development workflows.
 
